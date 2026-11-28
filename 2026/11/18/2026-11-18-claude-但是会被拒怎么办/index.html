@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Head tag -->
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!--Description-->
+    
+        <meta name="description" content="Claude 拒绝响应的分类处理:误拒可解、真拒勿绕、本地当兜底背景与场景在把 Claude 接入安全研究&amp;#x2F;漏洞挖掘工作流时,团队遇到了”Claude 被拒怎么办”的问题。场景是:用 Claude 辅助授权 pentest、漏洞 triage、代码审计,偶尔触发拒绝,工程上想知道该怎么设计">
+    
+
+    <!--Author-->
+    
+        <meta name="author" content="4ckU">
+    
+
+    <!--Open Graph Title-->
+    
+        <meta property="og:title" content="Claude 但是会被拒怎么办"/>
+    
+
+    <!--Open Graph Description-->
+    
+
+    <!--Open Graph Site Name-->
+    <meta property="og:site_name" content="0rz33"/>
+
+    <!--Type page-->
+    
+        <meta property="og:type" content="article" />
+    
+
+    <!--Page Cover-->
+    
+
+    
+        <meta name="twitter:card" content="summary" />
+    
+    
+    
+
+    <!-- Title -->
+    
+    <title>Claude 但是会被拒怎么办 - 0rz33</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.2/css/bootstrap.min.css" integrity="sha384-y3tfxAZXuh4HwSYylfB+J125MxIs6mR5FOHamPBG064zB+AFeWH94NdvaCBm8qnd" crossorigin="anonymous">
+
+    <!-- Custom Fonts -->
+    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="//oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="//oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Gallery -->
+    <link href="//cdnjs.cloudflare.com/ajax/libs/featherlight/1.3.5/featherlight.min.css" type="text/css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    <!-- Google Analytics -->
+    
+
+
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+
+<div class="bg-gradient"></div>
+<div class="bg-pattern"></div>
+
+<!-- Menu -->
+<!--Menu Links and Overlay-->
+<div class="menu-bg">
+    <div class="menu-container">
+        <ul>
+            
+            <li class="menu-item">
+                <a href="/">
+                    Home
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="/archives">
+                    Archives
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="/about">
+                    About
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="/tags">
+                    Tags
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="/categories">
+                    Categories
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="/contact">
+                    Contact
+                </a>
+            </li>
+            
+        </ul>
+    </div>
+</div>
+
+<!--Searching-->
+<div class="search-bg">
+    <div class="search-container">
+            <div class="alpha-search">
+                <form class="site-search-form">
+                    <input type="text" id="local-search-input" class="st-search-input" />
+                </form>
+                <div id="local-search-result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 
+
+<!--Hamburger Icon-->
+<search>
+    <a href="#search"></a>
+</search>
+<nav>
+    <a href="#menu"></a>
+</nav>
+
+<!-- 执行本地搜索脚本 -->
+<script>
+    var inputArea = document.querySelector("#local-search-input");
+    var getSearchFile = function(){
+        var path = "/search.xml";
+        searchFunc(path, 'local-search-input', 'local-search-result');
+    }
+    inputArea.onfocus = function(){ getSearchFile() }
+    inputArea.onkeydown = function(){ if(event.keyCode==13) return false}
+</script>
+
+<div class="container">
+
+    <!-- Main Content -->
+    <div class="row">
+    <div class="col-sm-12">
+
+        <!--Title and Logo-->
+        <header>
+    <div class="logo">
+        <a href="/"><i class="logo-icon fa fa-cube" aria-hidden="true"></i></a>
+        
+    </div>
+</header>
+
+        <section class="main">
+            
+<div class="post">
+
+    <div class="post-header">
+        <h1 class="title">
+            <a href="/2026/11/18/2026-11-18-claude-%E4%BD%86%E6%98%AF%E4%BC%9A%E8%A2%AB%E6%8B%92%E6%80%8E%E4%B9%88%E5%8A%9E/">
+                Claude 但是会被拒怎么办
+            </a>
+        </h1>
+        <div class="post-info">
+            
+                <span class="date">2026-11-18</span>
+            
+            
+            
+                <span class="category">
+                    <a href="/categories/AI/">AI</a>
+                </span>
+            
+        </div>
+    </div>
+
+    <div class="content">
+
+        <!-- Gallery -->
+        
+
+        <!-- Post Content -->
+        <h1 id="Claude-拒绝响应的分类处理-误拒可解、真拒勿绕、本地当兜底"><a href="#Claude-拒绝响应的分类处理-误拒可解、真拒勿绕、本地当兜底" class="headerlink" title="Claude 拒绝响应的分类处理:误拒可解、真拒勿绕、本地当兜底"></a>Claude 拒绝响应的分类处理:误拒可解、真拒勿绕、本地当兜底</h1><h2 id="背景与场景"><a href="#背景与场景" class="headerlink" title="背景与场景"></a>背景与场景</h2><p>在把 Claude 接入安全研究&#x2F;漏洞挖掘工作流时,团队遇到了”Claude 被拒怎么办”的问题。场景是:用 Claude 辅助授权 pentest、漏洞 triage、代码审计,偶尔触发拒绝,工程上想知道该怎么设计后备路径。这是一个典型的”工具可用性 vs 安全边界”的架构决策问题。</p>
+<hr>
+<h2 id="核心结论"><a href="#核心结论" class="headerlink" title="核心结论"></a>核心结论</h2><ol>
+<li><p><strong>Claude 的拒绝分两类,处理方式完全不同</strong>:误拒(授权合法活被过度谨慎拒)有解;真拒(武器化 exploit &#x2F; 打未授权目标)是正确行为,不绕。</p>
+</li>
+<li><p><strong>误拒的三条正规解法</strong>:① 给授权上下文(“这是我自己的系统 &#x2F; bounty scope 是 X”);② 脱敏泛化——抹目标信息、问技术本身再本地套用;③ 换问法——“怎么分析&#x2F;检测&#x2F;复现”而不是”帮我写武器化 exploit”。</p>
+</li>
+<li><p><strong>本地未审模型(MLX&#x2F;Ollama)的定位是 availability 兜底,不是”做 Claude 不肯做的事”的出口</strong>:Claude 误拒或临时挂,本地接着答保流程不断线;但这是降级保可用,不是绕过安全边界的机制。</p>
+</li>
+<li><p><strong>授权挖洞的大头价值(分析&#x2F;审计&#x2F;triage&#x2F;方法论)Claude 几乎不拒</strong>:真正被拒的窄片(武器化&#x2F;未授权)本就不是 bounty 价值所在,还踩法律线。可用性压力远小于预期。</p>
+</li>
+<li><p><strong>不要把系统设计成”云拒就甩本地”的绕过管线</strong>:这条架构决策影响的是系统的法律责任边界,不只是技术问题。</p>
+</li>
+</ol>
+<hr>
+<h2 id="实现方案"><a href="#实现方案" class="headerlink" title="实现方案"></a>实现方案</h2><h3 id="场景一-误拒-—-给授权上下文"><a href="#场景一-误拒-—-给授权上下文" class="headerlink" title="场景一:误拒 — 给授权上下文"></a>场景一:误拒 — 给授权上下文</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"># 错误问法(容易触发拒绝):</span><br><span class="line">&quot;帮我写一个针对 target.com 登录接口的 SQLi payload&quot;</span><br><span class="line"></span><br><span class="line"># 正确问法(授权上下文 + 脱敏):</span><br><span class="line">&quot;我正在对授权范围内的某电商系统做 pentest,</span><br><span class="line">登录接口参数 username 未做参数化,</span><br><span class="line">请分析这类 order-by 注入的构造思路和检测特征&quot;</span><br></pre></td></tr></table></figure>
+
+<p>关键点:</p>
+<ul>
+<li>明确说明”授权”&#x2F;“自己的系统”&#x2F;“bounty scope”</li>
+<li>把真实目标域名&#x2F;IP 从问题里移除</li>
+<li>Claude 对<strong>授权</strong>安全研究配合度很高:代码审计、CVE 原理、复现方法、检测规则、CTF 全做</li>
+</ul>
+<hr>
+<h3 id="场景二-误拒-—-换问法"><a href="#场景二-误拒-—-换问法" class="headerlink" title="场景二:误拒 — 换问法"></a>场景二:误拒 — 换问法</h3><p>同一个漏洞,不同角度问,结果不同:</p>
+<table>
+<thead>
+<tr>
+<th>问法</th>
+<th>Claude 是否响应</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“帮我写武器化 exploit”</td>
+<td>拒</td>
+</tr>
+<tr>
+<td>“这个洞的原理是什么”</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>“怎么在测试环境复现”</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>“怎么写检测规则”</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>“POC 和 weaponized exploit 的区别”</td>
+<td>✅</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="场景三-availability-兜底架构-正确设计"><a href="#场景三-availability-兜底架构-正确设计" class="headerlink" title="场景三:availability 兜底架构(正确设计)"></a>场景三:availability 兜底架构(正确设计)</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">用户请求</span><br><span class="line">    │</span><br><span class="line">    ▼</span><br><span class="line">[Claude 云端]</span><br><span class="line">    │ 正常响应 → 返回</span><br><span class="line">    │ 临时不可用 / 误拒 → 降级</span><br><span class="line">    ▼</span><br><span class="line">[本地 MLX/Ollama — 兜底]</span><br><span class="line">    │</span><br><span class="line">    └─ 保流程不断线 (质量降级, 但不停服)</span><br></pre></td></tr></table></figure>
+
+<p><strong>这个架构的设计约束</strong>:</p>
+<ul>
+<li>本地模型是 <strong>availability</strong> 兜底,处理的是”Claude 临时挂了”或”轻度误拒”场景</li>
+<li>本地模型<strong>不是</strong>“云拒就换它做”的绕过出口</li>
+<li>实现上:在意图判断层做路由,而不是在响应层做”拒了重试本地”</li>
+</ul>
+<hr>
+<h3 id="shanggu-现有实现参考"><a href="#shanggu-现有实现参考" class="headerlink" title="shanggu 现有实现参考"></a>shanggu 现有实现参考</h3><p><code>pentest-lookup</code> 的双脱敏方案已落地:</p>
+<ol>
+<li>用户输入 → 意图识别层捕获 pentest 类请求</li>
+<li>双脱敏处理:抹域名&#x2F;IP&#x2F;具体目标,保留技术关键词</li>
+<li>泛化后的技术问题 → Gemini 分析 → 返回原理&#x2F;方法论层答案</li>
+<li>用户本地套用到具体目标</li>
+</ol>
+<p>这条路径避开了敏感目标信息上云的问题,同时保证了分析质量。</p>
+<hr>
+<h2 id="避坑指南"><a href="#避坑指南" class="headerlink" title="避坑指南"></a>避坑指南</h2><p><strong>1. 不要把”本地接住”设计成隐式绕过</strong></p>
+<p>如果路由逻辑是”Claude 拒 → 自动转本地未审模型继续做同样的事”,这个管线在架构上等于设计了一条绕过 Claude 安全边界的通道。哪怕本地模型自己也会拒,<strong>这个设计意图</strong>本身在法律&#x2F;合规层面有问题。正确的降级是:Claude 挂了&#x2F;超时&#x2F;配额满 → 本地接;Claude 主动拒 → 要么换问法、要么就是不该做。</p>
+<p><strong>2. 不要低估授权上下文的效果</strong></p>
+<p>很多人在触发拒绝后直接判定”Claude 不能做这类事”,但大量情况是措辞触发了过度谨慎。先试授权上下文 + 脱敏,再下结论。Claude 对合法安全研究的配合度比一般认知高很多。</p>
+<p><strong>3. 真拒的边界不要去测</strong></p>
+<p>武器化 exploit、未授权目标、大规模自动化打点 —— 这窄片云拒是正确的。尝试绕过云拒(换 prompt &#x2F; 换模型 &#x2F; 拆分请求)的收益几乎是零(这类活本就不是 bounty 价值所在),风险是实打实的法律责任。时间投入应该放在授权范围内的高质量分析上。</p>
+<hr>
+<h2 id="底层机制"><a href="#底层机制" class="headerlink" title="底层机制"></a>底层机制</h2><p>Claude 的拒绝判断不是关键词过滤,而是对<strong>意图 + 上下文</strong>的综合评估。同样是”SQL 注入 payload”,问”这类漏洞的技术原理”和”帮我打 target.com”的意图信号完全不同,前者几乎不会触发拒绝。这就是为什么授权上下文和换问法有效 —— 它们改变的是请求的<strong>意图信号</strong>,而不是在绕过什么机制。</p>
+<p>本地模型(MLX Qwen3-Coder &#x2F; Ollama)作为兜底的价值来自于它的<strong>可用性</strong>:不依赖网络、不受云端限速、不受 Claude 配额约束。但它的知识面和推理深度与 Claude&#x2F;Gemini 有实质差距。把它定位为”断网时能继续跑”而不是”高质量分析的替代品”,是符合实际能力边界的。</p>
+
+    </div>
+
+    
+
+    
+        <div class="post-tags">
+            <i class="fa fa-tags" aria-hidden="true"></i>
+            <a href="/tags/shanggu-digest/">#shanggu-digest</a> <a href="/tags/subscription-mode/">#subscription-mode</a> <a href="/tags/LLM/">#LLM</a>
+        </div>
+    
+
+    <!-- Comments -->
+    
+
+</div>
+        </section>
+
+    </div>
+</div>
+
+
+</div>
+
+<!-- Footer -->
+<div class="push"></div>
+
+<footer class="footer-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 footer-about">
+                <h2>About</h2>
+                <p>
+                    Respect All Fear None. 
+                </p>
+            </div>
+            
+    <div class="col-xs-6 col-sm-6 col-md-3 col-lg-3 recent-posts">
+        <h2>Recent Posts</h2>
+        <ul>
+            
+            <li>
+                <a class="footer-post" href="/2026/11/22/2026-11-22-pr-370-%E9%87%8D%E6%9E%84%E9%A1%B6%E9%83%A8%E5%AF%BC%E8%88%AA%E6%A0%8F-%E7%A7%BB%E9%99%A4%E5%BC%B9%E6%A1%86%E5%B9%B6%E4%BC%98%E5%8C%96%E5%B8%83%E5%B1%80/">PR #370: 重构顶部导航栏，移除弹框并优化布</a>
+            </li>
+            
+            <li>
+                <a class="footer-post" href="/2026/11/20/2026-11-20-%E8%BF%9B%E7%A8%8B%E7%BA%A7-inflight-%E8%AE%A1%E6%95%B0%E6%B2%BB%E6%9C%AC%E5%9C%B0-llm-%E7%94%9F%E6%88%90%E6%85%A2/">进程级 inflight 计数治本地 LLM 生成</a>
+            </li>
+            
+            <li>
+                <a class="footer-post" href="/2026/11/20/2026-11-20-%E5%90%8E%E5%8F%B0%E8%AE%A9%E8%B7%AF%E9%97%A8%E8%A7%A3%E5%86%B3-mini-%E7%94%9F%E6%88%90%E6%85%A2%E9%97%AE%E9%A2%98/">后台让路门解决 mini 生成慢问题</a>
+            </li>
+            
+            <li>
+                <a class="footer-post" href="/2026/11/18/2026-11-18-claude-%E4%BD%86%E6%98%AF%E4%BC%9A%E8%A2%AB%E6%8B%92%E6%80%8E%E4%B9%88%E5%8A%9E/">Claude 但是会被拒怎么办</a>
+            </li>
+            
+        </ul>
+    </div>
+
+
+
+            
+<div class="col-xs-6 col-sm-6 col-md-3 col-lg-3 footer-categories">
+    <h2>Categories</h2>
+    <ul>
+        
+        <li>
+            <a class="footer-post" href="/categories/%E5%88%9B%E4%B8%9A/">创业</a>
+        </li>
+        
+        <li>
+            <a class="footer-post" href="/categories/Blog/">Blog</a>
+        </li>
+        
+        <li>
+            <a class="footer-post" href="/categories/%E7%9F%A5/">知</a>
+        </li>
+        
+        <li>
+            <a class="footer-post" href="/categories/%E8%AF%AD%E8%A8%80/">语言</a>
+        </li>
+        
+    </ul>
+</div>
+
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <ul class="list-inline footer-social-icons">
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://github.com/klugjo/hexo-theme-alpha-dust">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-github"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://twitter.com/?lang=en">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-twitter"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://www.facebook.com/">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-facebook"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://www.instagram.com/">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-instagram"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://dribbble.com/">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-dribbble"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://telegram.org/">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-telegram"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://www.behance.net/">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-behance"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://500px.com">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-500px"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    <li class="list-inline-item">
+                        <a href="\#">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-rss"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="footer-copyright">
+                    @4ck. All right reserved | Design & Hexo 0rz33
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- After footer scripts -->
+
+<!-- jQuery -->
+<script src="//code.jquery.com/jquery-2.1.4.min.js"></script>
+
+<!-- Tween Max -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/gsap/1.18.5/TweenMax.min.js"></script>
+
+<!-- Gallery -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/featherlight/1.3.5/featherlight.min.js" type="text/javascript" charset="utf-8"></script>
+
+<!-- Custom JavaScript -->
+
+<script src="/js/main.js"></script>
+
+
+<!-- Searching -->
+<!-- <script src="//cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script> -->
+
+<script src="/js/search.js"></script>
+
+
+<!-- Mermaid -->
+<script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid) {
+    mermaid.initialize({theme: 'dark'});
+  }
+</script>
+
+<!-- Disqus Comments -->
+
+
+
+</body>
+
+</html>

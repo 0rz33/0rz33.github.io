@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Head tag -->
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!--Description-->
+    
+        <meta name="description" content="前台优先门：用进程级 inflight 计数治本地 LLM 生成慢背景与场景mac-mini M4 16GB 是 shanggu 的本地推理节点，只跑单个 7B 模型（MLX&amp;#x2F;Ollama 各一路），内存预算极紧。用户反馈「发完一条消息、下一条明显卡顿」。最初怀疑夜间蒸馏&amp;#x2F;探活任">
+    
+
+    <!--Author-->
+    
+        <meta name="author" content="4ckU">
+    
+
+    <!--Open Graph Title-->
+    
+        <meta property="og:title" content="进程级 inflight 计数治本地 LLM 生成慢"/>
+    
+
+    <!--Open Graph Description-->
+    
+
+    <!--Open Graph Site Name-->
+    <meta property="og:site_name" content="0rz33"/>
+
+    <!--Type page-->
+    
+        <meta property="og:type" content="article" />
+    
+
+    <!--Page Cover-->
+    
+
+    
+        <meta name="twitter:card" content="summary" />
+    
+    
+    
+
+    <!-- Title -->
+    
+    <title>进程级 inflight 计数治本地 LLM 生成慢 - 0rz33</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.2/css/bootstrap.min.css" integrity="sha384-y3tfxAZXuh4HwSYylfB+J125MxIs6mR5FOHamPBG064zB+AFeWH94NdvaCBm8qnd" crossorigin="anonymous">
+
+    <!-- Custom Fonts -->
+    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="//oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="//oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Gallery -->
+    <link href="//cdnjs.cloudflare.com/ajax/libs/featherlight/1.3.5/featherlight.min.css" type="text/css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    <!-- Google Analytics -->
+    
+
+
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+
+<div class="bg-gradient"></div>
+<div class="bg-pattern"></div>
+
+<!-- Menu -->
+<!--Menu Links and Overlay-->
+<div class="menu-bg">
+    <div class="menu-container">
+        <ul>
+            
+            <li class="menu-item">
+                <a href="/">
+                    Home
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="/archives">
+                    Archives
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="/about">
+                    About
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="/tags">
+                    Tags
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="/categories">
+                    Categories
+                </a>
+            </li>
+            
+            <li class="menu-item">
+                <a href="/contact">
+                    Contact
+                </a>
+            </li>
+            
+        </ul>
+    </div>
+</div>
+
+<!--Searching-->
+<div class="search-bg">
+    <div class="search-container">
+            <div class="alpha-search">
+                <form class="site-search-form">
+                    <input type="text" id="local-search-input" class="st-search-input" />
+                </form>
+                <div id="local-search-result">
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 
+
+<!--Hamburger Icon-->
+<search>
+    <a href="#search"></a>
+</search>
+<nav>
+    <a href="#menu"></a>
+</nav>
+
+<!-- 执行本地搜索脚本 -->
+<script>
+    var inputArea = document.querySelector("#local-search-input");
+    var getSearchFile = function(){
+        var path = "/search.xml";
+        searchFunc(path, 'local-search-input', 'local-search-result');
+    }
+    inputArea.onfocus = function(){ getSearchFile() }
+    inputArea.onkeydown = function(){ if(event.keyCode==13) return false}
+</script>
+
+<div class="container">
+
+    <!-- Main Content -->
+    <div class="row">
+    <div class="col-sm-12">
+
+        <!--Title and Logo-->
+        <header>
+    <div class="logo">
+        <a href="/"><i class="logo-icon fa fa-cube" aria-hidden="true"></i></a>
+        
+    </div>
+</header>
+
+        <section class="main">
+            
+<div class="post">
+
+    <div class="post-header">
+        <h1 class="title">
+            <a href="/2026/11/20/2026-11-20-%E8%BF%9B%E7%A8%8B%E7%BA%A7-inflight-%E8%AE%A1%E6%95%B0%E6%B2%BB%E6%9C%AC%E5%9C%B0-llm-%E7%94%9F%E6%88%90%E6%85%A2/">
+                进程级 inflight 计数治本地 LLM 生成慢
+            </a>
+        </h1>
+        <div class="post-info">
+            
+                <span class="date">2026-11-20</span>
+            
+            
+            
+                <span class="category">
+                    <a href="/categories/AI/">AI</a>
+                </span>
+            
+        </div>
+    </div>
+
+    <div class="content">
+
+        <!-- Gallery -->
+        
+
+        <!-- Post Content -->
+        <h1 id="前台优先门：用进程级-inflight-计数治本地-LLM-生成慢"><a href="#前台优先门：用进程级-inflight-计数治本地-LLM-生成慢" class="headerlink" title="前台优先门：用进程级 inflight 计数治本地 LLM 生成慢"></a>前台优先门：用进程级 inflight 计数治本地 LLM 生成慢</h1><h2 id="背景与场景"><a href="#背景与场景" class="headerlink" title="背景与场景"></a>背景与场景</h2><p>mac-mini M4 16GB 是 shanggu 的本地推理节点，只跑单个 7B 模型（MLX&#x2F;Ollama 各一路），内存预算极紧。用户反馈「发完一条消息、下一条明显卡顿」。最初怀疑夜间蒸馏&#x2F;探活任务抢资源，全量排查后发现假设错误——真凶是 <strong>Layer A pattern sink</strong>：每条 chat 结束后起 goroutine 直连本地 HTTP 跑 <code>qwen3:4b</code> 做模式沉淀，前后台共用同一个推理入口，前台 chat 请求打到已被后台占满的 MLX&#x2F;Ollama 进程上，表现为「发完卡 1-2 秒才开始回复」。</p>
+<p>此 PR（<code>ai-agent#314</code>，分支 <code>claude/sleepy-hofstadter-7824ee</code>）借鉴 linger 项目的「前台优先调度」思路，在进程层引入零锁、非饿死的前台让路门，7 文件 +317&#x2F;-1 行。</p>
+<hr>
+<h2 id="核心结论"><a href="#核心结论" class="headerlink" title="核心结论"></a>核心结论</h2><p><strong>1. 夜间任务根本不碰本地模型，排查生成慢不要怀疑它们。</strong><br><code>nightly-reflect</code>&#x2F;<code>nightly-expand</code>（<code>CloudGenerate</code>&#x2F;claude-CLI）、brain consolidate（Haiku）、subscription sentinel（claude-CLI）、llm probe（Gemini Flash）、红队 review（Gemini→Haiku）全走云端路由；<code>nightly-prune</code> 是纯 DB 写。</p>
+<p><strong>2. 真正和前台 chat 抢本地 7B 的只有两路。</strong><br>① <code>internal/agent/pattern/pattern.go</code> 的 <code>Sinker.Sink</code>——每条 chat 完成后异步调本地模型，<strong>头号元凶</strong>；② Gemini 配额耗尽时 <code>internal/adapter/zhukesi/http_background.go:301</code> 的 <code>GenerateLocal</code> 兜底——偶发低频。</p>
+<p><strong>3. 前台优先门核心数据结构：inflight 计数 + lastActive 时间戳。</strong><br>新文件 <code>internal/shared/fg_gate.go</code>：一个 <code>atomic.Int32</code> inflight 计数 + <code>atomic.Int64</code> lastActive UnixMilli，前台生成时 <code>MarkForegroundBusy()</code>，后台入口调 <code>WaitForForegroundIdle()</code> 轮询让路，封顶 <code>FG_PRIORITY_MAX_WAIT_MS</code>（默认 120s）不饿死。</p>
+<p><strong>4. 挂点只有四处，前台路径零延迟零锁。</strong><br><code>mlx.go:GenerateStream</code>、<code>ollama.go:streamGenerate</code>（各覆盖 Generate+Stream 两路）、<code>pattern.Sink</code> 入口、crawler 本地兜底入口。<code>accelerator.go</code> 预热 ctx 打 <code>WithBackground</code> 标。云端 chat 不经本地推理路径，完全不受影响。</p>
+<p><strong>5. 全部 env 开关，默认开启。</strong><br><code>FG_PRIORITY</code>（0 关）、<code>FG_PRIORITY_COOLDOWN_MS</code>（6000）、<code>FG_PRIORITY_MAX_WAIT_MS</code>（120000）、<code>FG_PRIORITY_POLL_MS</code>（250）。</p>
+<hr>
+<h2 id="实现方案"><a href="#实现方案" class="headerlink" title="实现方案"></a>实现方案</h2><h3 id="1-internal-shared-fg-gate-go（核心，零外部依赖）"><a href="#1-internal-shared-fg-gate-go（核心，零外部依赖）" class="headerlink" title="1. internal/shared/fg_gate.go（核心，零外部依赖）"></a>1. <code>internal/shared/fg_gate.go</code>（核心，零外部依赖）</h3><figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">package</span> shared</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> (</span><br><span class="line">    <span class="string">&quot;context&quot;</span></span><br><span class="line">    <span class="string">&quot;sync/atomic&quot;</span></span><br><span class="line">    <span class="string">&quot;time&quot;</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="keyword">type</span> ctxKey <span class="keyword">struct</span>&#123;&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> (</span><br><span class="line">    fgInflight   atomic.Int32</span><br><span class="line">    fgLastActive atomic.Int64</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment">// WithBackground 后台任务打标，让门识别。</span></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">WithBackground</span><span class="params">(ctx context.Context)</span></span> context.Context &#123;</span><br><span class="line">    <span class="keyword">return</span> context.WithValue(ctx, ctxKey&#123;&#125;, <span class="literal">true</span>)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">IsBackground</span><span class="params">(ctx context.Context)</span></span> <span class="type">bool</span> &#123;</span><br><span class="line">    v, _ := ctx.Value(ctxKey&#123;&#125;).(<span class="type">bool</span>)</span><br><span class="line">    <span class="keyword">return</span> v</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// MarkForegroundBusy 前台本地生成入口调；defer MarkForegroundBusy()() 即可。</span></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">MarkForegroundBusy</span><span class="params">()</span></span> <span class="function"><span class="keyword">func</span><span class="params">()</span></span> &#123;</span><br><span class="line">    fgInflight.Add(<span class="number">1</span>)</span><br><span class="line">    fgLastActive.Store(time.Now().UnixMilli())</span><br><span class="line">    <span class="keyword">return</span> <span class="function"><span class="keyword">func</span><span class="params">()</span></span> &#123;</span><br><span class="line">        fgInflight.Add(<span class="number">-1</span>)</span><br><span class="line">        fgLastActive.Store(time.Now().UnixMilli()) <span class="comment">// 更新 lastActive，触发 cooldown 窗口</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// WaitForForegroundIdle 后台任务在进本地推理前调；到 maxWait 强制放行，不饿死。</span></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">WaitForForegroundIdle</span><span class="params">(ctx context.Context)</span></span> &#123;</span><br><span class="line">    <span class="keyword">if</span> !fgPriorityEnabled() &#123;</span><br><span class="line">        <span class="keyword">return</span></span><br><span class="line">    &#125;</span><br><span class="line">    cooldown := fgCooldown()   <span class="comment">// FG_PRIORITY_COOLDOWN_MS</span></span><br><span class="line">    maxWait  := fgMaxWait()    <span class="comment">// FG_PRIORITY_MAX_WAIT_MS</span></span><br><span class="line">    poll     := fgPoll()       <span class="comment">// FG_PRIORITY_POLL_MS</span></span><br><span class="line">    deadline := time.Now().Add(maxWait)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> time.Now().Before(deadline) &#123;</span><br><span class="line">        <span class="keyword">select</span> &#123;</span><br><span class="line">        <span class="keyword">case</span> &lt;-ctx.Done():</span><br><span class="line">            <span class="keyword">return</span></span><br><span class="line">        <span class="keyword">default</span>:</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="comment">// 核心判断：inflight=0 且 cooldown 过了，才算真正空闲</span></span><br><span class="line">        <span class="keyword">if</span> fgInflight.Load() == <span class="number">0</span> &#123;</span><br><span class="line">            last := time.UnixMilli(fgLastActive.Load())</span><br><span class="line">            <span class="keyword">if</span> time.Since(last) &gt;= cooldown &#123;</span><br><span class="line">                <span class="keyword">return</span></span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        time.Sleep(poll)</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">// 超时：强制放行，后台不饿死</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-前台挂点：internal-registry-llm-mlx-go"><a href="#2-前台挂点：internal-registry-llm-mlx-go" class="headerlink" title="2. 前台挂点：internal/registry/llm/mlx.go"></a>2. 前台挂点：<code>internal/registry/llm/mlx.go</code></h3><figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">func</span> <span class="params">(m *MLXClient)</span></span> GenerateStream(ctx context.Context, req LLMRequest) (&lt;-<span class="keyword">chan</span> <span class="type">string</span>, <span class="type">error</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> !shared.IsBackground(ctx) &#123;</span><br><span class="line">        <span class="comment">// 前台：标 busy，生成结束后 defer 自动 release</span></span><br><span class="line">        <span class="keyword">defer</span> shared.MarkForegroundBusy()()</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">// ... 原有推理逻辑不变</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>ollama.go:streamGenerate</code> 完全对称，不赘述。</p>
+<h3 id="3-后台挂点：internal-agent-pattern-pattern-go"><a href="#3-后台挂点：internal-agent-pattern-pattern-go" class="headerlink" title="3. 后台挂点：internal/agent/pattern/pattern.go"></a>3. 后台挂点：<code>internal/agent/pattern/pattern.go</code></h3><figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">func</span> <span class="params">(s *Sinker)</span></span> Sink(ctx context.Context, msg <span class="type">string</span>) &#123;</span><br><span class="line">    <span class="comment">// 进本地推理前让路；ctx 超时/取消会提前退出</span></span><br><span class="line">    shared.WaitForForegroundIdle(ctx)</span><br><span class="line">    <span class="comment">// ... 原有 pattern 提炼逻辑</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>crawler 兜底（<code>http_background.go:GenerateLocal</code>）同理。</p>
+<h3 id="4-预热打标：internal-registry-llm-accelerator-go"><a href="#4-预热打标：internal-registry-llm-accelerator-go" class="headerlink" title="4. 预热打标：internal/registry/llm/accelerator.go"></a>4. 预热打标：<code>internal/registry/llm/accelerator.go</code></h3><figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 预热是系统行为，不能被当前台路径计入 busy</span></span><br><span class="line">ctx = shared.WithBackground(ctx)</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-验证命令"><a href="#5-验证命令" class="headerlink" title="5. 验证命令"></a>5. 验证命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">go build ./...                 <span class="comment"># 全绿</span></span><br><span class="line">go vet ./...                   <span class="comment"># 全绿</span></span><br><span class="line">go <span class="built_in">test</span> ./internal/shared/...  <span class="comment"># fg_gate 单测全绿</span></span><br><span class="line">go <span class="built_in">test</span> ./...                  <span class="comment"># 触及包全绿</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="避坑指南"><a href="#避坑指南" class="headerlink" title="避坑指南"></a>避坑指南</h2><p><strong>1. 不要用互斥锁替代 inflight 计数</strong></p>
+<p>互斥锁会让前后台完全串行——后台拿锁后，前台必须等它跑完整个推理（可能 10-30s）才能开始。inflight 计数 + cooldown 是「让路」而非「阻塞」：前台永远不等后台，后台等前台。两者语义截然不同，误用互斥锁反而让前台体验更差。</p>
+<p><strong>2. <code>TestDispatchRemote_LocalPath</code> 偶发失败与此 PR 无关，不要因它卡合入</strong></p>
+<p>该测试查真实 Ollama <code>/api/ps</code> 判断常驻显存 vs 30% RAM 预算，在两个 session 同跑时内存紧张会失败。关掉前台门（<code>FG_PRIORITY=0</code>）照样失败——环境相关，实锤非此 PR 引入。</p>
+<p><strong>3. embed &#x2F; placement-bench &#x2F; pentest cascade 不纳入门控</strong></p>
+<p>embed 耗时极短（向量化，毫秒级），placement-bench 是独立进程，pentest cascade 触发极罕见。过度纳入会让门控逻辑变重，违反「初阶别过度工程」原则。只管头号元凶 pattern sink 和 crawler 兜底，够用。</p>
+<hr>
+<h2 id="底层机制"><a href="#底层机制" class="headerlink" title="底层机制"></a>底层机制</h2><p><strong>为什么 cooldown 比 <code>inflight=0</code> 更重要</strong></p>
+<p>MLX 的流式推理增量写管道，inflight 计数在 <code>GenerateStream</code> 完整 stream 结束才通过 <code>defer</code> 归零。但即便 stream 结束，MLX 进程的 GPU&#x2F;ANE 权重释放有几百毫秒尾部。cooldown（默认 6000ms）确保模型权重从加速器缓存中完全腾出后，后台任务再上。如果只判断 <code>inflight=0</code>，后台可能在前台最后一个 token 刚输出的瞬间插进来，依然产生抖动。</p>
+<p>此外，agent loop 多轮推理之间存在自然间隙：前一轮 stream 结束，下一轮 prompt 还没打过来，<code>inflight</code> 瞬间为 0。cooldown 窗口覆盖了这段间隙，防止后台在两轮之间抢入再让下一轮前台请求延迟。这是 <code>fgLastActive</code> 时间戳的核心用途。</p>
+<p><strong>为什么后台不饿死</strong></p>
+<p><code>maxWait</code>（默认 120s）是安全网：用户持续聊天时，pattern sink 不可能永远等——超时后强制放行。实践中 6s cooldown + 自然发消息停顿（通常 3-10s）的场景，后台几乎不会等超过 15s。极端情况（用户连续快速发 100 条）下，后台最多积压 120s 后批量执行，不影响前台体验，KB 质量也不会因延迟降级。</p>
+
+    </div>
+
+    
+
+    
+        <div class="post-tags">
+            <i class="fa fa-tags" aria-hidden="true"></i>
+            <a href="/tags/shanggu-digest/">#shanggu-digest</a> <a href="/tags/subscription-mode/">#subscription-mode</a> <a href="/tags/LLM/">#LLM</a>
+        </div>
+    
+
+    <!-- Comments -->
+    
+
+</div>
+        </section>
+
+    </div>
+</div>
+
+
+</div>
+
+<!-- Footer -->
+<div class="push"></div>
+
+<footer class="footer-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 footer-about">
+                <h2>About</h2>
+                <p>
+                    Respect All Fear None. 
+                </p>
+            </div>
+            
+    <div class="col-xs-6 col-sm-6 col-md-3 col-lg-3 recent-posts">
+        <h2>Recent Posts</h2>
+        <ul>
+            
+            <li>
+                <a class="footer-post" href="/2026/11/22/2026-11-22-pr-370-%E9%87%8D%E6%9E%84%E9%A1%B6%E9%83%A8%E5%AF%BC%E8%88%AA%E6%A0%8F-%E7%A7%BB%E9%99%A4%E5%BC%B9%E6%A1%86%E5%B9%B6%E4%BC%98%E5%8C%96%E5%B8%83%E5%B1%80/">PR #370: 重构顶部导航栏，移除弹框并优化布</a>
+            </li>
+            
+            <li>
+                <a class="footer-post" href="/2026/11/20/2026-11-20-%E8%BF%9B%E7%A8%8B%E7%BA%A7-inflight-%E8%AE%A1%E6%95%B0%E6%B2%BB%E6%9C%AC%E5%9C%B0-llm-%E7%94%9F%E6%88%90%E6%85%A2/">进程级 inflight 计数治本地 LLM 生成</a>
+            </li>
+            
+            <li>
+                <a class="footer-post" href="/2026/11/20/2026-11-20-%E5%90%8E%E5%8F%B0%E8%AE%A9%E8%B7%AF%E9%97%A8%E8%A7%A3%E5%86%B3-mini-%E7%94%9F%E6%88%90%E6%85%A2%E9%97%AE%E9%A2%98/">后台让路门解决 mini 生成慢问题</a>
+            </li>
+            
+            <li>
+                <a class="footer-post" href="/2026/11/18/2026-11-18-claude-%E4%BD%86%E6%98%AF%E4%BC%9A%E8%A2%AB%E6%8B%92%E6%80%8E%E4%B9%88%E5%8A%9E/">Claude 但是会被拒怎么办</a>
+            </li>
+            
+        </ul>
+    </div>
+
+
+
+            
+<div class="col-xs-6 col-sm-6 col-md-3 col-lg-3 footer-categories">
+    <h2>Categories</h2>
+    <ul>
+        
+        <li>
+            <a class="footer-post" href="/categories/%E5%88%9B%E4%B8%9A/">创业</a>
+        </li>
+        
+        <li>
+            <a class="footer-post" href="/categories/Blog/">Blog</a>
+        </li>
+        
+        <li>
+            <a class="footer-post" href="/categories/%E7%9F%A5/">知</a>
+        </li>
+        
+        <li>
+            <a class="footer-post" href="/categories/%E8%AF%AD%E8%A8%80/">语言</a>
+        </li>
+        
+    </ul>
+</div>
+
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <ul class="list-inline footer-social-icons">
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://github.com/klugjo/hexo-theme-alpha-dust">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-github"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://twitter.com/?lang=en">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-twitter"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://www.facebook.com/">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-facebook"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://www.instagram.com/">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-instagram"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://dribbble.com/">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-dribbble"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://telegram.org/">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-telegram"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://www.behance.net/">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-behance"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    <li class="list-inline-item">
+                        <a target="_blank" rel="noopener" href="https://500px.com">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-500px"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    <li class="list-inline-item">
+                        <a href="\#">
+                            <span class="footer-icon-container">
+                                <i class="fa fa-rss"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="footer-copyright">
+                    @4ck. All right reserved | Design & Hexo 0rz33
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- After footer scripts -->
+
+<!-- jQuery -->
+<script src="//code.jquery.com/jquery-2.1.4.min.js"></script>
+
+<!-- Tween Max -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/gsap/1.18.5/TweenMax.min.js"></script>
+
+<!-- Gallery -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/featherlight/1.3.5/featherlight.min.js" type="text/javascript" charset="utf-8"></script>
+
+<!-- Custom JavaScript -->
+
+<script src="/js/main.js"></script>
+
+
+<!-- Searching -->
+<!-- <script src="//cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script> -->
+
+<script src="/js/search.js"></script>
+
+
+<!-- Mermaid -->
+<script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid) {
+    mermaid.initialize({theme: 'dark'});
+  }
+</script>
+
+<!-- Disqus Comments -->
+
+
+
+</body>
+
+</html>
